@@ -1,0 +1,21 @@
+gnome-elf-thumbnailer (0.7.0) unstable; urgency=medium
+
+  * Security: file names are no longer passed to a shell (they could run
+    commands, for example for a file called "$(command).elf").  No program
+    is started any more: the embedded icon is read with libelfres and the
+    type and architecture come from the ELF header (the "file" and "elficon"
+    programs are not needed).
+  * Files without an embedded icon get no thumbnail (the file manager shows
+    its normal icon) instead of a theme icon or a badge: Nautilus draws
+    thumbnails on a checkerboard, so transparent parts of the theme icon
+    thumbnails looked broken.  The theme icon (--system-icon) and a
+    completely opaque badge (--badge) are available as options.
+  * Embedded PNG icons are rendered correctly (they were treated as SVG).
+  * File URIs are decoded properly (all percent-escapes, not just spaces).
+  * Uses the current librsvg API, no longer depends on GTK and gdk-pixbuf.
+  * The icon theme lookup follows XDG_DATA_DIRS instead of fixed directories.
+  * The Makefile honours CFLAGS, LDFLAGS, DESTDIR and PREFIX; the thumbnailer
+    entry is generated for the install location.
+  * Added tests; the package is built from its own source package now.
+
+ -- matu6968 <wierzejskimateusz8@gmail.com>  Wed, 02 Dec 2026 12:00:00 +0000

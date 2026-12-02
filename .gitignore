@@ -1,1 +1,13 @@
 gnome-elf-thumbnailer
+elf-thumbnailer.thumbnailer
+tests/embed-icon
+*.o
+*~
+# debhelper state
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/*.debhelper*
+debian/gnome-elf-thumbnailer/
+debian/tmp/

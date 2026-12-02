@@ -1,0 +1,69 @@
+.TH GNOME-ELF-THUMBNAILER 1 "December 2026" "gnome-elf-thumbnailer 0.7.0" "User Commands"
+.SH NAME
+gnome-elf-thumbnailer \- thumbnailer for ELF executables and shared libraries
+.SH SYNOPSIS
+.B gnome-elf-thumbnailer
+.RB [ \-\-system\-icon ]
+.RB [ \-\-badge ]
+.RB [ \-s ]
+.I size
+.I uri
+.I output-file
+.SH DESCRIPTION
+.B gnome-elf-thumbnailer
+creates the thumbnail of an ELF file for the file manager (see the thumbnailer
+entry
+.IR elf-thumbnailer.thumbnailer ).
+The thumbnail is the icon that is embedded in the file (see the ELFIconSpec and
+.BR elfres (1)),
+as a PNG image of
+.IR size " x " size
+pixels.
+.PP
+A file without an embedded icon gets no thumbnail: the program fails without
+a message and without writing the output file, and the file manager shows the
+normal icon of the file type.  The file manager does that better than a
+thumbnail can: Nautilus draws thumbnails on a checkerboard, so transparent
+parts of a thumbnail (the padding and rounded corners of an icon from the icon
+theme) look broken.  Icons embedded in the file are used as they are.
+.PP
+The ELF file is only read: no other program is started.
+.SH OPTIONS
+.TP
+.B \-\-system\-icon
+When the file has no icon, use the icon of the icon theme for executables or
+libraries.
+.TP
+.B \-\-badge
+When the file has no icon (and no icon theme icon was used), generate a
+completely opaque badge that shows the type (EXE, PIE or LIB) and the
+architecture of the file.
+.PP
+The options have to be given first.  To use them, make a copy of the
+thumbnailer entry in
+.I ~/.local/share/thumbnailers
+with the options in
+.IR Exec .
+.TP
+.I size
+The size of the thumbnail in pixels (1 to 2048, 256 if the value is not valid).
+.TP
+.I uri
+The file, as a
+.I file://
+URI or as a path.  Files that are not local are not supported.
+.TP
+.I output-file
+The PNG file that is written.
+.SH ENVIRONMENT
+.TP
+.B ELFICON_DEBUG
+Print which source was used (or why there is no thumbnail), and the icon files that were found.
+.TP
+.B XDG_DATA_DIRS
+Where the icon themes are searched.
+.SH EXIT STATUS
+0 if the thumbnail was written, 1 otherwise (the file is not an ELF file, or it has no icon).
+.SH SEE ALSO
+.BR elfres (1),
+.BR elficon (1)

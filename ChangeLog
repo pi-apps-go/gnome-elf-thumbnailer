@@ -1,3 +1,12 @@
+0.7.0:
+	* Files without an embedded icon get no thumbnail (the file manager shows its own
+	  icon): Nautilus draws thumbnails on a checkerboard, so transparent theme icon
+	  thumbnails looked broken.  --system-icon and --badge (opaque) are opt-in.
+	* Security fix: the file name is not passed to a shell any more.
+	* Uses libelfres directly (no "elficon" and "file" programs), PNG icons work.
+	* No longer depends on GTK and gdk-pixbuf, current librsvg API.
+	* Proper URI decoding, icon theme lookup follows XDG_DATA_DIRS.
+	* Makefile honours CFLAGS/LDFLAGS/DESTDIR/PREFIX, tests, Debian packaging.
 0.6.0-1:
 	* Migrate to C based thumbnailer
 

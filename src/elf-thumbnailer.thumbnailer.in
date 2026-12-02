@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=@BINDIR@/gnome-elf-thumbnailer
+Exec=@BINDIR@/gnome-elf-thumbnailer -s %s %u %o
+MimeType=application/x-executable;application/x-sharedlib;application/x-pie-executable;

@@ -1,0 +1,32 @@
+Source: gnome-elf-thumbnailer
+Section: graphics
+Priority: optional
+Maintainer: matu6968 <wierzejskimateusz8@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               libcairo2-dev,
+               libelfres-dev (>= 0.7.0),
+               libglib2.0-dev,
+               librsvg2-dev (>= 2.52),
+               pkgconf,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/pi-apps-go/gnome-elf-thumbnailer
+Vcs-Browser: https://github.com/pi-apps-go/gnome-elf-thumbnailer
+Vcs-Git: https://github.com/pi-apps-go/gnome-elf-thumbnailer.git
+
+Package: gnome-elf-thumbnailer
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Suggests: elfres
+Description: thumbnailer for ELF executables with embedded icons
+ A thumbnailer for the freedesktop.org thumbnailing system (used by GNOME
+ Files, Nautilus, and other file managers) that shows executables and
+ shared libraries with the icon that is embedded in the file (see the
+ ELFIconSpec; elfres can embed icons).
+ .
+ Files without an embedded icon get no thumbnail, the file manager shows
+ the normal icon of the file type.  A generated badge with the type and
+ architecture of the file, and the icon of the icon theme, are available
+ as options.
+ .
+ The ELF file is only read by the thumbnailer: no other program is started.
